@@ -17,7 +17,7 @@ class HomeController extends Controller
         $data = [
             'title' => 'Home',
             'comparision_done' => $jobstatus ? $jobstatus->comparison_done : false,
-            'import_done' => ($jobstatus->vendor_a_records && $jobstatus->vendor_b_records),
+            'import_done' => ($jobstatus->vendor_a_records && $jobstatus->vendor_b_records) ?? false,
             'file_path' => $jobstatus->file_path ?? null,
             'name' =>  rand(1000, 9999),
         ];
